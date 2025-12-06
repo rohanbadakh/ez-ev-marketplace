@@ -1,0 +1,35 @@
+# Render Blueprint - Optional configuration file for Render
+# This makes deployment even easier!
+
+services:
+  - type: web
+    name: ez-ev-marketplace
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase:
+          name: ez-ev-db
+          property: host
+      - key: DB_USER
+        fromDatabase:
+          name: ez-ev-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: ez-ev-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: ez-ev-db
+          property: database
+
+databases:
+  - name: ez-ev-db
+    plan: free
+    databaseName: ez_ev_db
+    user: ez_ev_user
+

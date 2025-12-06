@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Favorites - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>❤️ Customer Favorites</h1>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Vehicle</th>
+                <th>Added Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if favorites %}
+                {% for favorite in favorites %}
+                <tr>
+                    <td>{{ favorite.id }}</td>
+                    <td><strong>{{ favorite.customer_name }}</strong></td>
+                    <td>{{ favorite.brand_name }} {{ favorite.model_name }}</td>
+                    <td>{{ favorite.created_at.strftime('%Y-%m-%d') if favorite.created_at else 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 2rem; color: #666;">
+                        No favorites found.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

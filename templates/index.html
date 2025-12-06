@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Home - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="stat-card">
+        <h3>{{ total_models }}</h3>
+        <p>EV Models</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_brands }}</h3>
+        <p>Brands</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ available_listings }}</h3>
+        <p>Available Listings</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_customers }}</h3>
+        <p>Customers</p>
+    </div>
+</div>
+
+<div class="page-header">
+    <h1>⚡ Featured Listings</h1>
+    <a href="{{ url_for('listings') }}" class="btn btn-primary">View All Listings</a>
+</div>
+
+<div class="card-grid">
+    {% for listing in recent_listings %}
+    <div class="listing-card">
+        <h3>{{ listing.model_name }}</h3>
+        <p class="brand">{{ listing.brand_name }} • {{ listing.body_type }}</p>
+        <div class="price">${{ "%.2f"|format(listing.dealer_price) }}</div>
+        <div class="details">
+            <div><strong>Range:</strong> {{ listing.range_miles }} miles</div>
+            <div><strong>Year:</strong> {{ listing.production_year }}</div>
+            <div><strong>Mileage:</strong> {{ "{:,}".format(listing.mileage) }} mi</div>
+            <div><strong>Condition:</strong> {{ listing.vehicle_condition }}</div>
+        </div>
+        <div class="dealer-info">
+            <strong>Dealer:</strong> {{ listing.dealer_name }}<br>
+            {% if listing.dealer_address %}{{ listing.dealer_address }}{% endif %}
+        </div>
+        {% if listing.dealer_price < listing.msrp %}
+        <div style="margin-top: 0.5rem;">
+            <span class="badge badge-success">Save ${{ "%.2f"|format(listing.msrp - listing.dealer_price) }}</span>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<div style="background: white; padding: 2rem; border-radius: 12px; margin-top: 2rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+    <h2 style="margin-bottom: 1rem; color: #667eea;">Welcome to EZ EV Marketplace</h2>
+    <p style="color: #666; line-height: 1.6; margin-bottom: 1rem;">
+        Your one-stop destination for exploring electric vehicles. Browse through our extensive collection of EV models, 
+        compare features, read reviews, and find the perfect electric vehicle for your needs.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+        <a href="{{ url_for('ev_models') }}" class="btn btn-primary" style="text-align: center;">Browse EV Models</a>
+        <a href="{{ url_for('brands') }}" class="btn btn-primary" style="text-align: center;">View Brands</a>
+        <a href="{{ url_for('incentives') }}" class="btn btn-primary" style="text-align: center;">Check Incentives</a>
+        <a href="{{ url_for('comparison') }}" class="btn btn-primary" style="text-align: center;">Compare Vehicles</a>
+    </div>
+</div>
+{% endblock %}

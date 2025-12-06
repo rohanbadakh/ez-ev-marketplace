@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Brands - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🚗 EV Brands</h1>
+    <a href="{{ url_for('add_brand') }}" class="btn btn-primary">+ Add Brand</a>
+</div>
+
+<div class="search-bar">
+    <form method="GET" action="{{ url_for('brands') }}" style="display: flex; gap: 1rem; flex: 1;">
+        <input type="text" name="search" placeholder="Search brands..." value="{{ search }}" style="flex: 1;">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if search %}
+        <a href="{{ url_for('brands') }}" class="btn btn-secondary">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Country</th>
+                <th>Founded Year</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if brands %}
+                {% for brand in brands %}
+                <tr>
+                    <td>{{ brand.id }}</td>
+                    <td><strong>{{ brand.name }}</strong></td>
+                    <td>{{ brand.country or 'N/A' }}</td>
+                    <td>{{ brand.founded_year or 'N/A' }}</td>
+                    <td>
+                        <a href="{{ url_for('delete_brand', id=brand.id) }}" 
+                           class="btn btn-danger" 
+                           onclick="return confirm('Are you sure you want to delete this brand?')"
+                           style="padding: 0.5rem 1rem; font-size: 0.875rem;">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 2rem; color: #666;">
+                        No brands found. <a href="{{ url_for('add_brand') }}">Add a brand</a> to get started.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

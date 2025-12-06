@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Vehicle Comparison - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>⚖️ Vehicle Comparisons</h1>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Vehicle 1</th>
+                <th>Vehicle 2</th>
+                <th>Vehicle 3</th>
+                <th>Vehicle 4</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if comparison %}
+                {% for comp in comparison %}
+                <tr>
+                    <td>{{ comp.id }}</td>
+                    <td><strong>{{ comp.customer_name }}</strong></td>
+                    <td>{% if comp.ev1_name %}{{ comp.ev1_brand }} {{ comp.ev1_name }}{% else %}—{% endif %}</td>
+                    <td>{% if comp.ev2_name %}{{ comp.ev2_brand }} {{ comp.ev2_name }}{% else %}—{% endif %}</td>
+                    <td>{% if comp.ev3_name %}{{ comp.ev3_brand }} {{ comp.ev3_name }}{% else %}—{% endif %}</td>
+                    <td>{% if comp.ev4_name %}{{ comp.ev4_brand }} {{ comp.ev4_name }}{% else %}—{% endif %}</td>
+                    <td>{{ comp.created_at.strftime('%Y-%m-%d') if comp.created_at else 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 2rem; color: #666;">
+                        No comparisons found.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

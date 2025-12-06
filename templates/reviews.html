@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Reviews - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>⭐ Reviews</h1>
+    <a href="{{ url_for('add_review') }}" class="btn btn-primary">+ Add Review</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Vehicle</th>
+                <th>Rating</th>
+                <th>Comment</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if reviews %}
+                {% for review in reviews %}
+                <tr>
+                    <td>{{ review.id }}</td>
+                    <td><strong>{{ review.customer_name }}</strong></td>
+                    <td>{{ review.brand_name }} {{ review.model_name }}</td>
+                    <td>
+                        <span class="badge {% if review.rating >= 4 %}badge-success{% elif review.rating >= 3 %}badge-warning{% else %}badge-danger{% endif %}">
+                            {{ '⭐' * review.rating }} ({{ review.rating }}/5)
+                        </span>
+                    </td>
+                    <td>{{ review.comment or 'No comment' }}</td>
+                    <td>{{ review.created_at.strftime('%Y-%m-%d') if review.created_at else 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem; color: #666;">
+                        No reviews found. <a href="{{ url_for('add_review') }}">Add a review</a> to get started.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

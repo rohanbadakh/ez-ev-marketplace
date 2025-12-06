@@ -1,0 +1,22 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#f8f9fa" rx="8"/>
+  <g transform="translate(400, 300)">
+    <!-- Hatchback body -->
+    <rect x="-220" y="-90" width="440" height="180" rx="20" fill="#C41E3A"/>
+    <!-- Windshield -->
+    <polygon points="-180,-90 -80,-50 80,-50 180,-90" fill="rgba(255,255,255,0.3)"/>
+    <!-- Windows -->
+    <rect x="-100" y="-70" width="80" height="45" rx="5" fill="rgba(255,255,255,0.2)"/>
+    <rect x="20" y="-70" width="80" height="45" rx="5" fill="rgba(255,255,255,0.2)"/>
+    <!-- Wheels -->
+    <circle cx="-130" cy="90" r="55" fill="#1a1a1a"/>
+    <circle cx="-130" cy="90" r="38" fill="#333"/>
+    <circle cx="130" cy="90" r="55" fill="#1a1a1a"/>
+    <circle cx="130" cy="90" r="38" fill="#333"/>
+    <!-- Nissan logo -->
+    <circle cx="0" cy="-110" r="25" fill="#C41E3A"/>
+    <text x="0" y="-105" font-family="Arial" font-size="30" fill="white" text-anchor="middle" font-weight="bold">N</text>
+  </g>
+  <text x="400" y="550" font-family="Arial, sans-serif" font-size="32" fill="#C41E3A" text-anchor="middle" font-weight="bold">Nissan Leaf</text>
+</svg>
+

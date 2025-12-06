@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Charging Options - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🔌 Charging Options</h1>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Vehicle</th>
+                <th>Charging Type</th>
+                <th>Connector Type</th>
+                <th>Charging Speed (kW)</th>
+                <th>Estimated Time (hours)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if charging_options %}
+                {% for option in charging_options %}
+                <tr>
+                    <td>{{ option.id }}</td>
+                    <td><strong>{{ option.brand_name }} {{ option.model_name }}</strong></td>
+                    <td>
+                        <span class="badge badge-info">{{ option.charging_type }}</span>
+                    </td>
+                    <td>{{ option.connector_type or 'N/A' }}</td>
+                    <td>{{ option.charging_speed_kw or 'N/A' }}</td>
+                    <td>{{ option.estimated_time_hours or 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem; color: #666;">
+                        No charging options found.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

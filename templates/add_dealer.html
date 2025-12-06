@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Add Dealer - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>➕ Add New Dealer</h1>
+    <a href="{{ url_for('dealers') }}" class="btn btn-secondary">← Back to Dealers</a>
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('add_dealer') }}">
+        <div class="form-group">
+            <label for="name">Dealer Name *</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone">
+        </div>
+        
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address">
+        </div>
+        
+        <div class="form-group">
+            <label for="zip_code">Zip Code</label>
+            <input type="text" id="zip_code" name="zip_code" maxlength="10">
+        </div>
+        
+        <div class="form-group">
+            <label for="verified">Verified</label>
+            <select id="verified" name="verified">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Dealer</button>
+            <a href="{{ url_for('dealers') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+

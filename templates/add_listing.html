@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Add Listing - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>➕ Add New Listing</h1>
+    <a href="{{ url_for('listings') }}" class="btn btn-secondary">← Back to Listings</a>
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('add_listing') }}">
+        <div class="form-group">
+            <label for="dealer_id">Dealer *</label>
+            <select id="dealer_id" name="dealer_id" required>
+                <option value="">Select a dealer</option>
+                {% for dealer in dealers %}
+                <option value="{{ dealer.id }}">{{ dealer.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="ev_model_id">EV Model *</label>
+            <select id="ev_model_id" name="ev_model_id" required>
+                <option value="">Select an EV model</option>
+                {% for model in ev_models %}
+                <option value="{{ model.id }}">{{ model.brand_name }} {{ model.model_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="production_year">Production Year</label>
+            <input type="number" id="production_year" name="production_year" min="2000" max="2025">
+        </div>
+        
+        <div class="form-group">
+            <label for="mileage">Mileage</label>
+            <input type="number" id="mileage" name="mileage" min="0">
+        </div>
+        
+        <div class="form-group">
+            <label for="vehicle_condition">Vehicle Condition</label>
+            <select id="vehicle_condition" name="vehicle_condition">
+                <option value="New">New</option>
+                <option value="Used">Used</option>
+                <option value="Certified Pre-Owned">Certified Pre-Owned</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="dealer_price">Dealer Price ($)</label>
+            <input type="number" id="dealer_price" name="dealer_price" step="0.01" min="0">
+        </div>
+        
+        <div class="form-group">
+            <label for="msrp">MSRP ($)</label>
+            <input type="number" id="msrp" name="msrp" step="0.01" min="0">
+        </div>
+        
+        <div class="form-group">
+            <label for="available">Available</label>
+            <select id="available" name="available">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Listing</button>
+            <a href="{{ url_for('listings') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+

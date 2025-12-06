@@ -1,0 +1,6 @@
+<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" fill="#FF6B35" rx="10"/>
+  <text x="100" y="120" font-family="Arial, sans-serif" font-size="60" fill="white" text-anchor="middle" font-weight="bold">R</text>
+  <text x="100" y="180" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle">RIVIAN</text>
+</svg>
+

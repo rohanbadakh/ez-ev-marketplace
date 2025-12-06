@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Incentives - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>💰 Incentives & Rebates</h1>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Vehicle</th>
+                <th>Federal Rebate</th>
+                <th>State Rebate</th>
+                <th>Local Rebate</th>
+                <th>Total Savings</th>
+                <th>Valid From</th>
+                <th>Valid To</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if incentives %}
+                {% for incentive in incentives %}
+                <tr>
+                    <td>{{ incentive.id }}</td>
+                    <td><strong>{{ incentive.brand_name }} {{ incentive.model_name }}</strong></td>
+                    <td>${{ "%.2f"|format(incentive.federal_rebate) if incentive.federal_rebate else '$0.00' }}</td>
+                    <td>${{ "%.2f"|format(incentive.state_rebate) if incentive.state_rebate else '$0.00' }}</td>
+                    <td>${{ "%.2f"|format(incentive.local_rebate) if incentive.local_rebate else '$0.00' }}</td>
+                    <td>
+                        <strong style="color: #28a745;">
+                            ${{ "%.2f"|format((incentive.federal_rebate or 0) + (incentive.state_rebate or 0) + (incentive.local_rebate or 0)) }}
+                        </strong>
+                    </td>
+                    <td>{{ incentive.effective_from.strftime('%Y-%m-%d') if incentive.effective_from else 'N/A' }}</td>
+                    <td>{{ incentive.effective_to.strftime('%Y-%m-%d') if incentive.effective_to else 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 2rem; color: #666;">
+                        No incentives found.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

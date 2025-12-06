@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Dealers - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🏢 Dealers</h1>
+    <a href="{{ url_for('add_dealer') }}" class="btn btn-primary">+ Add Dealer</a>
+</div>
+
+<div class="search-bar">
+    <form method="GET" action="{{ url_for('dealers') }}" style="display: flex; gap: 1rem; flex: 1;">
+        <input type="text" name="search" placeholder="Search by name, email, or zip code..." value="{{ search }}" style="flex: 1;">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if search %}
+        <a href="{{ url_for('dealers') }}" class="btn btn-secondary">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Zip Code</th>
+                <th>Verified</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if dealers %}
+                {% for dealer in dealers %}
+                <tr>
+                    <td>{{ dealer.id }}</td>
+                    <td><strong>{{ dealer.name }}</strong></td>
+                    <td>{{ dealer.email }}</td>
+                    <td>{{ dealer.phone or 'N/A' }}</td>
+                    <td>{{ dealer.address or 'N/A' }}</td>
+                    <td>{{ dealer.zip_code or 'N/A' }}</td>
+                    <td>
+                        {% if dealer.verified %}
+                        <span class="badge badge-success">✓ Verified</span>
+                        {% else %}
+                        <span class="badge badge-warning">Not Verified</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 2rem; color: #666;">
+                        No dealers found. <a href="{{ url_for('add_dealer') }}">Add a dealer</a> to get started.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

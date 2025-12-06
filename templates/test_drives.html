@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Test Drives - EZ EV Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🚗 Test Drives</h1>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Dealer</th>
+                <th>Vehicle</th>
+                <th>Preferred Date</th>
+                <th>Status</th>
+                <th>Requested</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if test_drives %}
+                {% for test_drive in test_drives %}
+                <tr>
+                    <td>{{ test_drive.id }}</td>
+                    <td><strong>{{ test_drive.customer_name }}</strong></td>
+                    <td>{{ test_drive.dealer_name }}</td>
+                    <td>{{ test_drive.brand_name }} {{ test_drive.model_name }}</td>
+                    <td>{{ test_drive.preferred_date.strftime('%Y-%m-%d') if test_drive.preferred_date else 'N/A' }}</td>
+                    <td>
+                        <span class="badge {% if test_drive.status == 'Completed' %}badge-success{% elif test_drive.status == 'Approved' %}badge-info{% else %}badge-warning{% endif %}">
+                            {{ test_drive.status }}
+                        </span>
+                    </td>
+                    <td>{{ test_drive.created_at.strftime('%Y-%m-%d') if test_drive.created_at else 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 2rem; color: #666;">
+                        No test drive requests found.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

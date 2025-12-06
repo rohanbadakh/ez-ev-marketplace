@@ -1,0 +1,23 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#f8f9fa" rx="8"/>
+  <g transform="translate(400, 300)">
+    <!-- Truck body -->
+    <rect x="-280" y="-100" width="560" height="200" rx="20" fill="#FF6B35"/>
+    <!-- Truck bed -->
+    <rect x="100" y="-100" width="180" height="120" rx="15" fill="#FF8C5A"/>
+    <!-- Windshield -->
+    <polygon points="-200,-100 -100,-50 50,-50 150,-100" fill="rgba(255,255,255,0.3)"/>
+    <!-- Windows -->
+    <rect x="-120" y="-80" width="100" height="50" rx="5" fill="rgba(255,255,255,0.2)"/>
+    <!-- Wheels -->
+    <circle cx="-180" cy="100" r="70" fill="#1a1a1a"/>
+    <circle cx="-180" cy="100" r="50" fill="#333"/>
+    <circle cx="180" cy="100" r="70" fill="#1a1a1a"/>
+    <circle cx="180" cy="100" r="50" fill="#333"/>
+    <!-- Rivian logo -->
+    <circle cx="-200" cy="-120" r="25" fill="#FF6B35"/>
+    <text x="-200" y="-115" font-family="Arial" font-size="30" fill="white" text-anchor="middle" font-weight="bold">R</text>
+  </g>
+  <text x="400" y="550" font-family="Arial, sans-serif" font-size="32" fill="#FF6B35" text-anchor="middle" font-weight="bold">Rivian R1T</text>
+</svg>
+
